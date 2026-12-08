@@ -319,4 +319,22 @@ curl -i -c owner-jar.txt -b owner-jar.txt \
   http://localhost:4000/api/auth/me
 ```
 
+## M5: Security and Authorization
+
+- Added authentication middleware to protect routes.
+- Added ownership checks for shows and watchlist entries.
+- Added Helmet and rate limiting.
+
+### Testing Results
+
+- Creating a record without logging in returned 401.
+- Editing or deleting another user's record returned 403.
+- Editing your own record returned 200.
+- Deleting your own record returned 204.
+- Exceeding the authentication rate limit returned 429.
+
+### Environment Variables
+
+Add MONGO_URI and SESSION_SECRET to the .env file before starting the API.
+
 Expected status: `401`.
