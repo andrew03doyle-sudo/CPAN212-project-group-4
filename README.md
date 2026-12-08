@@ -22,6 +22,7 @@ cd api
 npm install
 Copy-Item .env.example .env
 npm.cmd run dev
+```
 
 ## M5: Authentication and Security
 - added user registration, ability to login/logout
