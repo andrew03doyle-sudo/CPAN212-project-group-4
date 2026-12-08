@@ -22,3 +22,16 @@ cd api
 npm install
 Copy-Item .env.example .env
 npm.cmd run dev
+
+## M5: Authentication and Security
+- added user registration, ability to login/logout
+- hashed passwords using bcrypt
+- the user sessions are stored in MongoDB
+- Users need to be logged in to create, delete, or edit their own records
+- helmet and rate limiting added
+- Tested authentication and authorization using curl
+
+### Setup
+- Add MONGO_URI and SESSION_SECRET to the .env file before starting the API
+- testing instructions in api/README.md
+
