@@ -195,3 +195,128 @@ The API uses Express 5 and Node.js 24. It stores data in memory and uses UUIDs f
 TVmaze search results are saved in a temporary cache to avoid making the same request repeatedly.
 
 The Watchlist and Shows routes have their own controllers and validation files.
+
+## M5 Authentication Testing
+
+Run these commands from top to bottom in **Git Bash**, not PowerShell.
+
+First reset the database and start the API:
+
+```bash
+cd api
+npm run seed
+npm run dev
+```
+
+Open a second Git Bash terminal for the following tests.
+
+### Clear Previous Cookie Jars
+
+```bash
+rm -f owner-jar.txt other-jar.txt
+```
+
+### Register the First User
+
+This creates an account and stores its session cookie:
+
+```bash
+curl -i -c owner-jar.txt -b owner-jar.txt \
+  -X POST http://localhost:4000/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"email":"owner@example.com","password":"password123"}'
+```
+
+### Check the Signed-In User
+
+```bash
+curl -i -c owner-jar.txt -b owner-jar.txt \
+  http://localhost:4000/api/auth/me
+```
+
+Expected status: `200`.
+
+### Log In
+
+```bash
+curl -i -c owner-jar.txt -b owner-jar.txt \
+  -X POST http://localhost:4000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"owner@example.com","password":"password123"}'
+```
+
+Expected status: `200`.
+
+### Invalid Login
+
+```bash
+curl -i -X POST http://localhost:4000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"owner@example.com","password":"wrong-password"}'
+```
+
+Expected status: `401`. The same message is returned for an incorrect email or password.
+
+### Protected Route Without a Session — 401
+
+```bash
+curl -i -X POST http://localhost:4000/api/shows \
+  -H "Content-Type: application/json" \
+  -d '{"title":"Unauthorized Show","genre":"Drama","seasons":1}'
+```
+
+Expected status: `401`.
+
+### Create a Show as the First User
+
+```bash
+CREATE_RESPONSE=$(curl -s -c owner-jar.txt -b owner-jar.txt \
+  -X POST http://localhost:4000/api/shows \
+  -H "Content-Type: application/json" \
+  -d '{"title":"Owned Test Show","genre":"Drama","seasons":1}')
+
+echo "$CREATE_RESPONSE"
+
+SHOW_ID=$(printf '%s' "$CREATE_RESPONSE" | node -e \
+  "let data=''; process.stdin.on('data', chunk => data += chunk); process.stdin.on('end', () => console.log(JSON.parse(data)._id));")
+
+echo "$SHOW_ID"
+```
+
+### Register a Different User
+
+```bash
+curl -i -c other-jar.txt -b other-jar.txt \
+  -X POST http://localhost:4000/api/auth/register \
+  -H "Content-Type: application/json" \
+  -d '{"email":"other@example.com","password":"password123"}'
+```
+
+### Attempt to Update Another User’s Show — 403
+
+```bash
+curl -i -c other-jar.txt -b other-jar.txt \
+  -X PUT "http://localhost:4000/api/shows/$SHOW_ID" \
+  -H "Content-Type: application/json" \
+  -d '{"title":"Forbidden Update","genre":"Drama","seasons":2}'
+```
+
+Expected status: `403`.
+
+### Log Out
+
+```bash
+curl -i -c owner-jar.txt -b owner-jar.txt \
+  -X POST http://localhost:4000/api/auth/logout
+```
+
+Expected status: `204`.
+
+### Confirm the Session Ended
+
+```bash
+curl -i -c owner-jar.txt -b owner-jar.txt \
+  http://localhost:4000/api/auth/me
+```
+
+Expected status: `401`.

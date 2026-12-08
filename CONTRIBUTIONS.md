@@ -75,3 +75,15 @@ Andrew Doyle:
 - Created the show and watchlist models.
 - Replaced in-memory data with mongodb storage.
 - Added relationships between models using references and pop.
+
+## M5
+
+Nathaniel Pauls:
+
+- Created the frontend registration and login pages with API error messages.
+- Added an authentication-aware header showing the signed-in user.
+- Added a logout button.
+- Added authentication guards that redirect signed-out users from create and edit pages to the login page.
+- Added M5 authentication curl tests using cookie jars.
+- Documented the 401 and 403 authentication tests.
+- Updated the README with the new authentication environment variables.
