@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 import Watchlist from "../models/WatchList.js";
 import Show from "../models/Show.js";
@@ -9,10 +8,6 @@ function validateData(data) {
 
   if (!data || typeof data !== "object" || Array.isArray(data)) {
     return ["Request body must be an object"];
-  }
-
-  if (!Number.isInteger(data.userId) || data.userId < 1) {
-    errors.push("User ID must be a positive integer");
   }
 
   if (!mongoose.isValidObjectId(data.show)) {
@@ -125,7 +120,7 @@ export async function addWatchlist(req, res) {
   }
 
   const item = await Watchlist.create({
-    userId: req.body.userId,
+    userId: req.session.userId,
     show: req.body.show,
     watched: req.body.watched,
     currentSeason: req.body.currentSeason,
@@ -144,6 +139,26 @@ export async function updateWatchlist(req, res) {
     return res.status(404).json({
       error: {
         message: "Watchlist item not found",
+        details: []
+      }
+    });
+  }
+
+  const existingItem = await Watchlist.findById(req.params.id);
+
+  if (!existingItem) {
+    return res.status(404).json({
+      error: {
+        message: "Watchlist item not found",
+        details: []
+      }
+    });
+  }
+
+  if (String(existingItem.userId) !== String(req.session.userId)) {
+    return res.status(403).json({
+      error: {
+        message: "You do not own this watchlist item",
         details: []
       }
     });
@@ -174,7 +189,6 @@ export async function updateWatchlist(req, res) {
   const item = await Watchlist.findByIdAndUpdate(
     req.params.id,
     {
-      userId: req.body.userId,
       show: req.body.show,
       watched: req.body.watched,
       currentSeason: req.body.currentSeason,
@@ -212,7 +226,7 @@ export async function deleteWatchlist(req, res) {
     });
   }
 
-  const item = await Watchlist.findByIdAndDelete(req.params.id);
+  const item = await Watchlist.findById(req.params.id);
 
   if (!item) {
     return res.status(404).json({
@@ -222,6 +236,17 @@ export async function deleteWatchlist(req, res) {
       }
     });
   }
+
+  if (String(item.userId) !== String(req.session.userId)) {
+    return res.status(403).json({
+      error: {
+        message: "You do not own this watchlist item",
+        details: []
+      }
+    });
+  }
+
+  await Watchlist.findByIdAndDelete(req.params.id);
 
   res.status(204).send();
 }
