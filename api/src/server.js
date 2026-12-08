@@ -4,6 +4,10 @@ import watchlistRoutes from "./routes/watchlistRoutes.js";
 import showsRoutes from "./routes/showsRoutes.js";
 import searchRoutes from "./routes/searchRoutes.js";
 import { notFound } from "./middleware/notFound.js";
+import session from "express-session";
+import MongoStore from "connect-mongo";
+import authRoutes from "./routes/authRoutes.js";
+
 
 const app = express();
 mongoose.set("sanitizeFilter", true);
@@ -11,10 +15,30 @@ mongoose.set("sanitizeFilter", true);
 // allow the server to read JSON
 app.use(express.json());
 
+if (!process.env.SESSION_SECRET) {
+  throw new Error("SESSION_SECRET is missing");
+}
+
+app.use(session({
+  secret: process.env.SESSION_SECRET,
+  resave: false,
+  saveUninitialized: false,
+  store: MongoStore.create({
+    mongoUrl: process.env.MONGODB_URI
+  }),
+  cookie: {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production"
+  }
+}));
+
+
 // connect existing Watchlist routes
 app.use("/api/watchlist", watchlistRoutes);
 app.use("/api/shows", showsRoutes);
 app.use("/api/search", searchRoutes);
+app.use("/api/auth", authRoutes);
 
 // handle unknown routes
 app.use(notFound);
