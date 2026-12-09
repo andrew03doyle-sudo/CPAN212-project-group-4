@@ -310,7 +310,7 @@ curl -i -c owner-jar.txt -b owner-jar.txt \
   -X POST http://localhost:4000/api/auth/logout
 ```
 
-Expected status: `204`.
+Expected status: `200`.
 
 ### Confirm the Session Ended
 
