@@ -7,9 +7,10 @@ import { notFound } from "./middleware/notFound.js";
 import session from "express-session";
 import MongoStore from "connect-mongo";
 import authRoutes from "./routes/authRoutes.js";
-
+import helmet from "helmet";
 
 const app = express();
+app.use(helmet());
 mongoose.set("sanitizeFilter", true);
 
 // allow the server to read JSON

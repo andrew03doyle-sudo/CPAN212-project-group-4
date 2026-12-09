@@ -318,5 +318,24 @@ Expected status: `204`.
 curl -i -c owner-jar.txt -b owner-jar.txt \
   http://localhost:4000/api/auth/me
 ```
+Expected status: `401`
 
-Expected status: `401`.
+
+## M5: Security and Authorization
+
+- Added authentication middleware to protect routes
+- Added checks for ownership for shows and watchlist entries
+- Added Helmet and rate limiting 
+
+### Testing Results
+
+- Returned `401` when trying to create a record without logging in 
+- Returned `403` when trying to edit or delete another users record(s)
+- Returned `200` when trying to edit your own record 
+- Returned `204` when deleting your own record.
+- When the authentication rate limit was exceeded it returned `429`
+
+### Environment Variables
+
+Add MONGO_URI and SESSION_SECRET to the .env file before starting the API
+

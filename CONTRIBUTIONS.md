@@ -87,3 +87,22 @@ Nathaniel Pauls:
 - Added M5 authentication curl tests using cookie jars.
 - Documented the 401 and 403 authentication tests.
 - Updated the README with the new authentication environment variables.
+
+Arman Dhillon: 
+
+- Added authentication middleware for API routes.
+- Added checks for ownership for shows and watchlist entries.
+- Updated database models in order to support record ownership.
+- Added Helmet and rate limiting.
+- Updated .gitignore for sensitive files to be protected.
+- Tested protected routes and ownership restrictions using curl.
+- Updated the main README and API README with M5 security features and testing results.
+
+Andrew Doyle: 
+- added user registration, ability to login/logout
+- hashed passwords using bcrypt
+- user sessions are stored in MongoDB
+- created user model
+- implemented session-based authentication 
+  
+
