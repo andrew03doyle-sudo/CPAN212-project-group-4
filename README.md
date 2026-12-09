@@ -33,6 +33,6 @@ npm.cmd run dev
 - Tested authentication and authorization using curl
 
 ### Setup
-- Add MONGO_URI and SESSION_SECRET to the .env file before starting the API
+- Add MONGODB_URI and SESSION_SECRET to the .env file before starting the API
 - testing instructions in api/README.md
 
