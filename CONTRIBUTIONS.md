@@ -103,6 +103,10 @@ Andrew Doyle:
 - hashed passwords using bcrypt
 - user sessions are stored in MongoDB
 - created user model
-- implemented session-based authentication 
+- implemented session-based authentication
+
+- Nathaniel Pauls - completed parts 6 and 10 for M5.
+- Arman Dhillon - completed parts 4,5,7,8,9 for M5.
+- Andrew Doyle - completed parts 1,2,3 for M5.
   
 
