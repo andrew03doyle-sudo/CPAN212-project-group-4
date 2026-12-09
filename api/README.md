@@ -337,5 +337,5 @@ Expected status: `401`
 
 ### Environment Variables
 
-Add MONGO_URI and SESSION_SECRET to the .env file before starting the API
+Add MONGODB_URI and SESSION_SECRET to the .env file before starting the API
 
