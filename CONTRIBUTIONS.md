@@ -87,6 +87,7 @@ Nathaniel Pauls:
 - Added M5 authentication curl tests using cookie jars.
 - Documented the 401 and 403 authentication tests.
 - Updated the README with the new authentication environment variables.
+- completed parts 6 and 10 for M5.
 
 Arman Dhillon: 
 
@@ -97,16 +98,16 @@ Arman Dhillon:
 - Updated .gitignore for sensitive files to be protected.
 - Tested protected routes and ownership restrictions using curl.
 - Updated the main README and API README with M5 security features and testing results.
+- completed parts 4,5,7,8,9 for M5.
 
 Andrew Doyle: 
-- added user registration, ability to login/logout
-- hashed passwords using bcrypt
-- user sessions are stored in MongoDB
-- created user model
-- implemented session-based authentication
+- added user registration, ability to login/logout.
+- hashed passwords using bcrypt.
+- user sessions are stored in MongoDB.
+- created user model.
+- implemented session-based authentication.
+- completed parts 1,2,3 for M5.
 
-- Nathaniel Pauls - completed parts 6 and 10 for M5.
-- Arman Dhillon - completed parts 4,5,7,8,9 for M5.
-- Andrew Doyle - completed parts 1,2,3 for M5.
+
   
 
