@@ -87,3 +87,12 @@ Nathaniel Pauls:
 - Added M5 authentication curl tests using cookie jars.
 - Documented the 401 and 403 authentication tests.
 - Updated the README with the new authentication environment variables.
+
+## M6
+
+Nathaniel Pauls:
+
+- Added shared responsive styling for a consistent look across the web app, including mobile layouts, clearer forms and cards, visible keyboard focus, and reduced-motion support.
+- Updated the primary navigation markup to work cleanly with the shared design.
+- Prepared the root README with the M6 project overview, team and technology details, local setup steps, environment variable reference, known behavior, and AI-use disclosure.
+- Vercel production URL, deployed screenshots, demo account details, and the unlisted video link will be added after the group deployment and account setup are complete.
