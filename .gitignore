@@ -147,3 +147,11 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Authentication test cookies
+jar.txt

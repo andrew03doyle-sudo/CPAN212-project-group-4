@@ -1,5 +1,5 @@
-
 import express from "express";
+import { requireAuth } from "../middleware/requireAuth.js";
 
 import {
   getAllWatchlist,
@@ -18,12 +18,12 @@ router.get("/", getAllWatchlist);
 router.get("/:id", getWatchlistById);
 
 // Add a watchlist item
-router.post("/", addWatchlist);
+router.post("/", requireAuth, addWatchlist);
 
 // Update a watchlist item
-router.put("/:id", updateWatchlist);
+router.put("/:id", requireAuth, updateWatchlist);
 
 // Delete a watchlist item
-router.delete("/:id", deleteWatchlist);
+router.delete("/:id", requireAuth, deleteWatchlist);
 
 export default router;

@@ -1,11 +1,10 @@
-
 import mongoose from "mongoose";
 
 const watchlistSchema = new mongoose.Schema({
   userId: {
-    type: Number,
-    required: true,
-    min: 1
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User",
+    required: true
   },
   show: {
     type: mongoose.Schema.Types.ObjectId,

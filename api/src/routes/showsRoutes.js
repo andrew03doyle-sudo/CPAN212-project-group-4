@@ -1,5 +1,5 @@
-
 import express from "express";
+import { requireAuth } from "../middleware/requireAuth.js";
 
 import {
   getAllShows,
@@ -13,8 +13,8 @@ const router = express.Router();
 
 router.get("/", getAllShows);
 router.get("/:id", getShowById);
-router.post("/", addShow);
-router.put("/:id", updateShow);
-router.delete("/:id", deleteShow);
+router.post("/", requireAuth, addShow);
+router.put("/:id", requireAuth, updateShow);
+router.delete("/:id", requireAuth, deleteShow);
 
 export default router;

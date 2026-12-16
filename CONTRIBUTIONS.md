@@ -96,3 +96,41 @@ Nathaniel Pauls:
 - Updated the primary navigation markup to work cleanly with the shared design.
 - Prepared the root README with the M6 project overview, team and technology details, local setup steps, environment variable reference, known behavior, and AI-use disclosure.
 - Vercel production URL, deployed screenshots, demo account details, and the unlisted video link will be added after the group deployment and account setup are complete.
+- completed parts 6 and 10 for M5.
+
+Arman Dhillon: 
+
+- Added authentication middleware for API routes.
+- Added checks for ownership for shows and watchlist entries.
+- Updated database models in order to support record ownership.
+- Added Helmet and rate limiting.
+- Updated .gitignore for sensitive files to be protected.
+- Tested protected routes and ownership restrictions using curl.
+- Updated the main README and API README with M5 security features and testing results.
+- completed parts 4,5,7,8,9 for M5.
+
+Andrew Doyle: 
+- added user registration, ability to login/logout.
+- hashed passwords using bcrypt.
+- user sessions are stored in MongoDB.
+- created user model.
+- implemented session-based authentication.
+- completed parts 1,2,3 for M5.
+
+
+## M6
+
+Andrew Doyle:
+
+- Deployed the Express API to Render.
+- Set up MongoDB Atlas and connected it to the live API.
+- Added the environment variables needed for deployment.
+- Updated the Node.js version and proxy settings for Render.
+- Created a test account with a sample show and watchlist item.
+- Tested the live API using curl to make sure registration, sessions, and watchlist worked.
+- Completed parts 1, 2, and 5 for M6.
+- Prepared an individual code walkthrough for part 10.
+
+
+  
+

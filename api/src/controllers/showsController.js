@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 import Show from "../models/Show.js";
 
@@ -37,7 +36,11 @@ export async function getShowById(req, res) {
 
 // Create a show
 export async function addShow(req, res) {
-  const show = await Show.create(req.body);
+  const show = await Show.create({
+    ...req.body,
+    userId: req.session.userId
+  });
+
   res.status(201).json(show);
 }
 
@@ -54,14 +57,7 @@ export async function updateShow(req, res) {
     });
   }
 
-  const show = await Show.findByIdAndUpdate(
-    id,
-    req.body,
-    {
-      returnDocument: "after",
-      runValidators: true
-    }
-  );
+  const show = await Show.findById(id);
 
   if (!show) {
     return res.status(404).json({
@@ -72,7 +68,27 @@ export async function updateShow(req, res) {
     });
   }
 
-  res.status(200).json(show);
+  if (String(show.userId) !== String(req.session.userId)) {
+    return res.status(403).json({
+      error: {
+        message: "You do not own this show",
+        details: []
+      }
+    });
+  }
+
+  const { title, genre, seasons } = req.body;
+
+  const updatedShow = await Show.findByIdAndUpdate(
+    id,
+    { title, genre, seasons },
+    {
+      returnDocument: "after",
+      runValidators: true
+    }
+  );
+
+  res.status(200).json(updatedShow);
 }
 
 // Delete a show
@@ -88,7 +104,7 @@ export async function deleteShow(req, res) {
     });
   }
 
-  const show = await Show.findByIdAndDelete(id);
+  const show = await Show.findById(id);
 
   if (!show) {
     return res.status(404).json({
@@ -99,6 +115,16 @@ export async function deleteShow(req, res) {
     });
   }
 
+  if (String(show.userId) !== String(req.session.userId)) {
+    return res.status(403).json({
+      error: {
+        message: "You do not own this show",
+        details: []
+      }
+    });
+  }
+
+  await Show.findByIdAndDelete(id);
+
   res.status(204).send();
 }
-
