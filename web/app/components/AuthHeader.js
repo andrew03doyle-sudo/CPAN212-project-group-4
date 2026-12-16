@@ -56,16 +56,13 @@ export default function AuthHeader() {
     <header>
       <h1>WatchList</h1>
 
-      <nav>
+      <nav aria-label="Primary navigation">
         <Link href="/">Home</Link>
-        {" | "}
         <Link href="/watchlist">My Watchlist</Link>
-        {" | "}
         <Link href="/watchlist/new">Add Show</Link>
-        {" | "}
 
         {loading ? (
-          <span>Checking account...</span>
+          <span role="status">Checking account...</span>
         ) : user ? (
           <>
             <span>Signed in as {user.email}</span>
@@ -77,13 +74,12 @@ export default function AuthHeader() {
         ) : (
           <>
             <Link href="/login">Log in</Link>
-            {" | "}
             <Link href="/register">Register</Link>
           </>
         )}
       </nav>
 
-      {error && <p>{error}</p>}
+      {error && <p className="notice error" role="alert">{error}</p>}
     </header>
   );
 }

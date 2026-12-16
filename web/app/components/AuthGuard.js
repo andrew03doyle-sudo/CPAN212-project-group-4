@@ -40,7 +40,7 @@ export default function AuthGuard({ children }) {
   if (error) {
     return (
       <main>
-        <p>{error}</p>
+        <p className="notice error" role="alert">{error}</p>
       </main>
     );
   }
@@ -48,7 +48,10 @@ export default function AuthGuard({ children }) {
   if (!authorized) {
     return (
       <main>
-        <p>Checking your account...</p>
+        <div className="loading-panel" role="status" aria-live="polite">
+          <span className="spinner" aria-hidden="true" />
+          <p>Checking your account...</p>
+        </div>
       </main>
     );
   }
