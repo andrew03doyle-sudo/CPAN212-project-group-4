@@ -36,6 +36,19 @@ export async function getShowById(req, res) {
 
 // Create a show
 export async function addShow(req, res) {
+  const { tvmazeId } = req.body;
+
+  if (tvmazeId) {
+    const existingShow = await Show.findOne({
+      tvmazeId: tvmazeId,
+      userId: req.session.userId
+    });
+
+    if (existingShow) {
+      return res.status(200).json(existingShow);
+    }
+  }
+
   const show = await Show.create({
     ...req.body,
     userId: req.session.userId

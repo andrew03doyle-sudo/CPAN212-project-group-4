@@ -119,6 +119,20 @@ export async function addWatchlist(req, res) {
     });
   }
 
+  const existingItem = await Watchlist.findOne({
+    userId: req.session.userId,
+    show: req.body.show
+  });
+
+  if (existingItem) {
+    return res.status(409).json({
+      error: {
+        message: "This show is already in your watchlist",
+        details: []
+      }
+    });
+  }
+
   const item = await Watchlist.create({
     userId: req.session.userId,
     show: req.body.show,

@@ -6,6 +6,12 @@ const showSchema = new mongoose.Schema({
     ref: "User",
     required: true
   },
+  tvmazeId: {
+    type: Number
+  },
+  imageUrl: {
+    type: String
+  },
   title: {
     type: String,
     required: true,

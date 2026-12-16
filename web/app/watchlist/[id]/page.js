@@ -1,20 +1,70 @@
-
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import DeleteShowButton from "./DeleteShowButton";
+
+async function getPoster(show) {
+  if (!show) {
+    return "";
+  }
+
+  if (show.imageUrl) {
+    return show.imageUrl;
+  }
+
+  try {
+    const url = show.tvmazeId
+      ? `https://api.tvmaze.com/shows/${show.tvmazeId}`
+      : `https://api.tvmaze.com/singlesearch/shows?q=${encodeURIComponent(show.title)}`;
+
+    const response = await fetch(url, {
+      next: { revalidate: 86400 }
+    });
+
+    if (!response.ok) {
+      return "";
+    }
+
+    const data = await response.json();
+
+    return data.image?.medium || "";
+  } catch {
+    return "";
+  }
+}
 
 async function ShowInformation({ item, id }) {
+  const poster = await getPoster(item.show);
+
   return (
     <div>
-      <p>Show ID: {item.show?._id}</p>
+      <h2>{item.show?.title || "Unknown show"}</h2>
+
+      {poster && (
+        <img
+          src={poster}
+          alt={item.show?.title || "Show poster"}
+          style={{
+            width: "180px",
+            maxWidth: "100%",
+            borderRadius: "8px",
+            marginBottom: "15px"
+          }}
+        />
+      )}
+
       <p>Rating: {item.rating ?? "No rating"} / 5</p>
       <p>Watched: {item.watched ? "Yes" : "No"}</p>
       <p>Season: {item.currentSeason}</p>
       <p>Episode: {item.currentEpisode}</p>
 
-      <Link href={`/watchlist/${id}/edit`}>
-        Edit Show
-      </Link>
+      <p>
+        <Link href={`/watchlist/${id}/edit`}>
+          Edit Show
+        </Link>
+      </p>
+
+      <DeleteShowButton id={id} />
     </div>
   );
 }
