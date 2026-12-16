@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
 
 function makePageUrl({ watched, sort, limit, page }) {
   const params = new URLSearchParams();
@@ -17,59 +18,170 @@ function makePageUrl({ watched, sort, limit, page }) {
   return `/watchlist?${params.toString()}`;
 }
 
+async function getMyWatchlist() {
+  const apiUrl = process.env.API_URL;
+  const cookieStore = await cookies();
+
+  const options = {
+    cache: "no-store",
+    headers: {
+      Cookie: cookieStore.toString()
+    }
+  };
+
+  const userResponse = await fetch(
+    `${apiUrl}/api/auth/me`,
+    options
+  );
+
+  if (!userResponse.ok) {
+    return null;
+  }
+
+  const user = await userResponse.json();
+
+  let allItems = [];
+  let page = 1;
+  let pages = 1;
+
+  do {
+    const response = await fetch(
+      `${apiUrl}/api/watchlist?page=${page}&limit=50`,
+      options
+    );
+
+    if (!response.ok) {
+      throw new Error("Unable to load watchlist");
+    }
+
+    const data = await response.json();
+
+    allItems = allItems.concat(data.items);
+    pages = data.pages;
+    page++;
+  } while (page <= pages);
+
+  return allItems.filter(
+    (item) => String(item.userId) === String(user.id)
+  );
+}
+
+async function getPoster(show) {
+  if (!show) {
+    return "";
+  }
+
+  if (show.imageUrl) {
+    return show.imageUrl;
+  }
+
+  try {
+    const url = show.tvmazeId
+      ? `https://api.tvmaze.com/shows/${show.tvmazeId}`
+      : `https://api.tvmaze.com/singlesearch/shows?q=${encodeURIComponent(show.title)}`;
+
+    const response = await fetch(url, {
+      next: { revalidate: 86400 }
+    });
+
+    if (!response.ok) {
+      return "";
+    }
+
+    const data = await response.json();
+
+    return data.image?.medium || "";
+  } catch {
+    return "";
+  }
+}
+
 export default async function WatchlistPage({ searchParams }) {
   const query = await searchParams;
 
   const watched = query.watched || "";
   const sort = query.sort || "";
-  const page = Math.max(Number(query.page) || 1, 1);
-  const limit = Math.min(Math.max(Number(query.limit) || 6, 1), 20);
+  const requestedPage = Math.max(
+    Math.floor(Number(query.page) || 1), 1
+  );
+  const limit = Math.min(
+    Math.max(Math.floor(Number(query.limit) || 6), 1), 20
+  );
 
   let items = [];
   let total = 0;
   let totalPages = 1;
+  let page = requestedPage;
   let error = "";
+  let stats = null;
 
   try {
-    const apiUrl = process.env.API_URL;
+    const myItems = await getMyWatchlist();
 
-    if (!apiUrl) {
-      throw new Error("API address is missing");
-    }
-
-    const apiParams = new URLSearchParams();
-
-    if (watched) {
-      apiParams.set("watched", watched);
-    }
-
-    if (sort) {
-      apiParams.set("sort", sort);
-    }
-
-    apiParams.set("page", String(page));
-    apiParams.set("limit", String(limit));
-
-    const response = await fetch(
-      `${apiUrl}/api/watchlist?${apiParams.toString()}`,
-      { cache: "no-store" }
-    );
-
-    if (!response.ok) {
-      throw new Error("Unable to get watchlist");
-    }
-
-    const data = await response.json();
-
-    // Supports the current array response and the new paginated M4 response.
-    if (Array.isArray(data)) {
-      items = data;
-      total = data.length;
-      totalPages = 1;
+    if (myItems === null) {
+      error = "Please log in to view your watchlist.";
     } else {
-      items = data.items || [];
-      total = data.total || 0;
-      totalPages = data.totalPages || data.pages || 1;
+      const watchedCount = myItems.filter(
+        (item) => item.watched
+      ).length;
+
+      stats = {
+        total: myItems.length,
+        watched: watchedCount,
+        notWatched: myItems.length - watchedCount
+      };
+
+      let filteredItems = [...myItems];
+
+      if (watched === "true") {
+        filteredItems = filteredItems.filter(
+          (item) => item.watched
+        );
+      }
+
+      if (watched === "false") {
+        filteredItems = filteredItems.filter(
+          (item) => !item.watched
+        );
+      }
+
+      if (sort === "rating") {
+        filteredItems.sort(
+          (a, b) => (a.rating ?? 0) - (b.rating ?? 0)
+        );
+      }
+
+      if (sort === "-rating") {
+        filteredItems.sort(
+          (a, b) => (b.rating ?? 0) - (a.rating ?? 0)
+        );
+      }
+
+      if (sort === "currentSeason") {
+        filteredItems.sort(
+          (a, b) => a.currentSeason - b.currentSeason
+        );
+      }
+
+      if (sort === "-currentSeason") {
+        filteredItems.sort(
+          (a, b) => b.currentSeason - a.currentSeason
+        );
+      }
+
+      total = filteredItems.length;
+      totalPages = Math.max(1, Math.ceil(total / limit));
+      page = Math.min(requestedPage, totalPages);
+
+      const start = (page - 1) * limit;
+      items = filteredItems.slice(start, start + limit);
+
+      items = await Promise.all(
+        items.map(async (item) => ({
+          ...item,
+          poster: await getPoster(item.show)
+        }))
+      );
     }
   } catch {
     error = "Unable to load your watchlist.";
@@ -79,6 +191,44 @@ export default async function WatchlistPage({ searchParams }) {
     <main>
       <h1>My Watchlist</h1>
       <p>Filter, sort and browse the shows on your watchlist.</p>
+
+      {stats && (
+        <section style={{ marginBottom: "20px" }}>
+          <h2>Watchlist Statistics</h2>
+
+          <p>Total Shows: {stats.total}</p>
+
+          <p>Watched: {stats.watched}</p>
+
+          <div style={{
+            backgroundColor: "#444",
+            height: "25px"
+          }}>
+            <div
+              style={{
+                backgroundColor: "#4CAF50",
+                height: "25px",
+                width: `${stats.total ? (stats.watched / stats.total) * 100 : 0}%`
+              }}
+            />
+          </div>
+
+          <p>Not Watched: {stats.notWatched}</p>
+
+          <div style={{
+            backgroundColor: "#444",
+            height: "25px"
+          }}>
+            <div
+              style={{
+                backgroundColor: "#2196F3",
+                height: "25px",
+                width: `${stats.total ? (stats.notWatched / stats.total) * 100 : 0}%`
+              }}
+            />
+          </div>
+        </section>
+      )}
 
       <p>
         <Link href="/watchlist/new">Add New Show</Link>
@@ -131,31 +281,45 @@ export default async function WatchlistPage({ searchParams }) {
             Page {page} of {totalPages} · {total} total items
           </p>
 
-          <div>
+          <ul className="search-results">
             {items.map((item) => {
-            const itemId = item._id;
+              const itemId = item._id;
 
-const showName =
-  item.show?.title ||
-  item.show?.name ||
-  item.show?._id ||
-  "Unknown show";
+              const showName =
+                item.show?.title ||
+                item.show?.name ||
+                "Unknown show";
 
               return (
-                <article key={itemId}>
-                  <h2>{showName}</h2>
-                  <p>Rating: {item.rating ?? "No rating"} / 5</p>
-                  <p>Watched: {item.watched ? "Yes" : "No"}</p>
-                  <p>Season: {item.currentSeason}</p>
-                  <p>Episode: {item.currentEpisode}</p>
+                <li className="search-card" key={itemId}>
+                  {item.poster ? (
+                    <img
+                      className="show-poster"
+                      src={item.poster}
+                      alt={`Poster for ${showName}`}
+                    />
+                  ) : (
+                    <div className="poster-placeholder">
+                      No poster
+                    </div>
+                  )}
 
-                  <Link href={`/watchlist/${itemId}`}>
-                    Show Details
-                  </Link>
-                </article>
+                  <div className="search-card-content">
+                    <h2>{showName}</h2>
+
+                    <p>Rating: {item.rating ?? "No rating"} / 5</p>
+                    <p>Watched: {item.watched ? "Yes" : "No"}</p>
+                    <p>Season: {item.currentSeason}</p>
+                    <p>Episode: {item.currentEpisode}</p>
+
+                    <Link href={`/watchlist/${itemId}`}>
+                      Show Details
+                    </Link>
+                  </div>
+                </li>
               );
             })}
-          </div>
+          </ul>
 
           <nav aria-label="Watchlist pages">
             {page > 1 && (
