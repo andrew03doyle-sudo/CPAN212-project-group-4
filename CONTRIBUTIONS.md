@@ -109,5 +109,19 @@ Andrew Doyle:
 - completed parts 1,2,3 for M5.
 
 
+## M6
+
+Andrew Doyle:
+
+- Deployed the Express API to Render.
+- Set up MongoDB Atlas and connected it to the live API.
+- Added the environment variables needed for deployment.
+- Updated the Node.js version and proxy settings for Render.
+- Created a test account with a sample show and watchlist item.
+- Tested the live API using curl to make sure registration, sessions, and watchlist worked.
+- Completed parts 1, 2, and 5 for M6.
+- Prepared an individual code walkthrough for part 10.
+
+
   
 
