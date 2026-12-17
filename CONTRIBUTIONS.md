@@ -80,18 +80,6 @@ Andrew Doyle:
 
 Nathaniel Pauls:
 
-- Created the frontend registration and login pages with API error messages.
-- Added an authentication-aware header showing the signed-in user.
-- Added a logout button.
-- Added authentication guards that redirect signed-out users from create and edit pages to the login page.
-- Added M5 authentication curl tests using cookie jars.
-- Documented the 401 and 403 authentication tests.
-- Updated the README with the new authentication environment variables.
-
-## M6
-
-Nathaniel Pauls:
-
 - Added shared responsive styling for a consistent look across the web app, including mobile layouts, clearer forms and cards, visible keyboard focus, and reduced-motion support.
 - Updated the primary navigation markup to work cleanly with the shared design.
 - Prepared the root README with the M6 project overview, team and technology details, local setup steps, environment variable reference, known behavior, and AI-use disclosure.
@@ -129,7 +117,30 @@ Andrew Doyle:
 - Created a test account with a sample show and watchlist item.
 - Tested the live API using curl to make sure registration, sessions, and watchlist worked.
 - Completed parts 1, 2, and 5 for M6.
+
+Nathaniel Pauls:
+
+- Created the frontend registration and login pages with API error messages.
+- Added an authentication-aware header showing the signed-in user.
+- Added a logout button.
+- Added authentication guards that redirect signed-out users from create and edit pages to the login page.
+- Added M5 authentication curl tests using cookie jars.
+- Documented the 401 and 403 authentication tests.
+- Updated the README with the new authentication environment variables.
+- Completed parts 3, 6, 11 (first bullet), 8 for M6.
+
+Arman Dhillon:
+
+- Improved the watchlist create, edit, and delete functionality.
+- Added a check to prevent duplicate shows from being added to a user's watchlist.
+- Updated the watchlist to only display shows belonging to the signed-in user.
+- Improved filtering, sorting, and pagination for personal watchlists.
+- Added show posters to the watchlist pages.
+- Added a statistics section displaying total, watched, and unwatched shows.
+- Created progress bars to visually display watched and unwatched percentages.
 - Prepared an individual code walkthrough for part 10.
+- Completed 4, 11 (second bullet), 11 (third bullet), 8, and 10 for M6.
+
 
 
   
