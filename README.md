@@ -8,7 +8,7 @@ WatchList helps people keep track of the TV shows they are watching, their curre
 
 - **Web app:** https://cpan212-group4-watchlist.vercel.app
 - **API:** https://cpan212-project-group-4.onrender.com
-- **Video walkthrough:** Submitted on blackboard 
+- **Video walkthrough:** [Add the unlisted YouTube URL]
 
 Before submission, enable Vercel Authentication with Standard Protection so preview and deployment-specific URLs require sign-in while the production domain stays public. Use the production URL above for the public demo.
 
@@ -17,7 +17,7 @@ Before submission, enable Vercel Authentication with Standard Protection so prev
 | Member | Project work |
 | --- | --- |
 | Andrew Doyle | Express API, database connection and persistence, deployment configuration for the API, and sample account/data setup. |
-| Arman Dhillon | Watchlist pages and CRUD flow, validation, filtering, sorting and pagination, authentication and ownership checks, duplicate prevention, watchlist statistics and progress bars, and live functionality checks. |
+| Arman Dhillon | Watchlist pages and CRUD flow, filtering, sorting and pagination, and live functionality checks. |
 | Nathaniel Pauls | Shared WatchList context, search and saved-show pages, authentication UI, responsive UI polish, Vercel web deployment, and project documentation. |
 
 ## Features
@@ -42,7 +42,7 @@ Before submission, enable Vercel Authentication with Standard Protection so prev
 
 ## Run locally
 
-Use Node.js 24. Open two PowerShell terminals from the repository root.
+Use Node.js 24 or later. Open two PowerShell terminals from the repository root.
 
 ### 1. Start the API
 
@@ -97,16 +97,7 @@ Set production variables in the hosting providers, not in source files. In Verce
 - **Demo email:** demo@watchlist.example
 - **Demo password:** WatchListDemo2026!
 
-To load the sample data, run the following commands from the repository root:
-
-```powershell
-cd api
-npm run seed
-```
-
-The seed script creates a demo account with sample watchlist entries for Breaking Bad, The Office, and Stranger Things.
-
-Do not reuse a personal password. The demo credentials are intended for testing this project only.
+Do not reuse a personal password. Keep real credentials out of commits, screenshots, and this public README until the group has approved the one-time demo credentials for publication.
 
 ## Screenshots
 
@@ -118,7 +109,7 @@ Add three screenshots of the deployed site below, saved under `docs/screenshots/
 
 ## Beyond the checklist
 
-Arman Dhillon added a watchlist statistics section that displays the total number of shows, watched shows, and unwatched shows. Green and blue progress bars visually represent the user's watching progress. The statistics update when users add, delete, or change the watched status of a show.
+Arman Dhillon added a watchlist statistics section that displays the total number of shows, watched shows, and unwatched shows. Green and blue progress bars visually represent the user's watching progress.
 
 ## Known behavior
 
@@ -128,7 +119,7 @@ Arman Dhillon added a watchlist statistics section that displays the total numbe
 
 ## AI use
 
-ChatGPT assisted with drafting the responsive shared stylesheet and this M6 README outline. ChatGPT also assisted with code development, debugging, watchlist functionality improvements, statistics, and deployment guidance. The project team is responsible for reviewing the changes, confirming the documented behavior, and capturing the final deployed screenshots.
+ChatGPT assisted with drafting the responsive shared stylesheet and this M6 README outline. The project team is responsible for reviewing the changes, confirming the documented behavior, and capturing the final deployed screenshots.
 
 ## M5: Authentication and Security
 - added user registration, ability to login/logout
