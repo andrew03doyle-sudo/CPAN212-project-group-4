@@ -6,8 +6,8 @@ WatchList helps people keep track of the TV shows they are watching, their curre
 
 ## Live application
 
-- **Web app:** [Add the Vercel production URL]
-- **API:** [Add the Render service URL]
+- **Web app:** https://cpan212-group4-watchlist.vercel.app
+- **API:** https://cpan212-project-group-4.onrender.com
 - **Video walkthrough:** [Add the unlisted YouTube URL]
 
 Before submission, enable Vercel Authentication with Standard Protection so preview and deployment-specific URLs require sign-in while the production domain stays public. Use the production URL above for the public demo.
@@ -17,7 +17,7 @@ Before submission, enable Vercel Authentication with Standard Protection so prev
 | Member | Project work |
 | --- | --- |
 | Andrew Doyle | Express API, database connection and persistence, deployment configuration for the API, and sample account/data setup. |
-| Arman Dhillon | Watchlist pages and CRUD flow, filtering, sorting and pagination, and live functionality checks. |
+| Arman Dhillon | Watchlist pages and CRUD flow, validation, filtering, sorting and pagination, authentication and ownership checks, duplicate prevention, watchlist statistics and progress bars, and live functionality checks. |
 | Nathaniel Pauls | Shared WatchList context, search and saved-show pages, authentication UI, responsive UI polish, Vercel web deployment, and project documentation. |
 
 ## Features
@@ -28,6 +28,8 @@ Before submission, enable Vercel Authentication with Standard Protection so prev
 - View, edit, and delete watchlist entries.
 - Filter, sort, and paginate the watchlist.
 - Save search results in a temporary in-app list until the page is reloaded.
+- View watchlist statistics and progress bars for watched and unwatched shows.
+- Prevent duplicate shows from being added to a user's watchlist.
 
 ## Technology
 
@@ -40,7 +42,7 @@ Before submission, enable Vercel Authentication with Standard Protection so prev
 
 ## Run locally
 
-Use Node.js 24 or later. Open two PowerShell terminals from the repository root.
+Use Node.js 24. Open two PowerShell terminals from the repository root.
 
 ### 1. Start the API
 
@@ -91,11 +93,20 @@ Set production variables in the hosting providers, not in source files. In Verce
 
 ## Sample data and demo account
 
-- **Seed command:** [Add the verified command from the API package scripts.] This checkout does not currently contain an API seed script.
-- **Demo email:** [Add the dedicated M6 test account email.]
-- **Demo password:** [Add a unique password created for this project only.]
+- **Seed command:** `npm run seed` from the `api` directory.
+- **Demo email:** demo@watchlist.example
+- **Demo password:** WatchListDemo2026!
 
-Do not reuse a personal password. Keep real credentials out of commits, screenshots, and this public README until the group has approved the one-time demo credentials for publication.
+To load the sample data, run the following commands from the repository root:
+
+```powershell
+cd api
+npm run seed
+```
+
+The seed script creates a demo account with sample watchlist entries for Breaking Bad, The Office, and Stranger Things.
+
+Do not reuse a personal password. The demo credentials are intended for testing this project only.
 
 ## Screenshots
 
@@ -105,6 +116,10 @@ Add three screenshots of the deployed site below, saved under `docs/screenshots/
 2. Populated watchlist: `docs/screenshots/watchlist.png`
 3. Add/edit or show details page: `docs/screenshots/show-details.png`
 
+## Beyond the checklist
+
+Arman Dhillon added a watchlist statistics section that displays the total number of shows, watched shows, and unwatched shows. Green and blue progress bars visually represent the user's watching progress. The statistics update when users add, delete, or change the watched status of a show.
+
 ## Known behavior
 
 - The free Render API service may take up to about two minutes to wake after a period of inactivity.
@@ -113,9 +128,7 @@ Add three screenshots of the deployed site below, saved under `docs/screenshots/
 
 ## AI use
 
-ChatGPT assisted with drafting the responsive shared stylesheet and this M6 README outline. The project team is responsible for reviewing the changes, confirming the documented behavior, and capturing the final deployed screenshots.
-npm.cmd run dev
-```
+ChatGPT assisted with drafting the responsive shared stylesheet and this M6 README outline. ChatGPT also assisted with code development, debugging, watchlist functionality improvements, statistics, and deployment guidance. The project team is responsible for reviewing the changes, confirming the documented behavior, and capturing the final deployed screenshots.
 
 ## M5: Authentication and Security
 - added user registration, ability to login/logout
@@ -128,4 +141,3 @@ npm.cmd run dev
 ### Setup
 - Add MONGODB_URI and SESSION_SECRET to the .env file before starting the API
 - testing instructions in api/README.md
-
