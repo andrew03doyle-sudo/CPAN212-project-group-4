@@ -116,7 +116,7 @@ Andrew Doyle:
 - Updated the Node.js version and proxy settings for Render.
 - Created a test account with a sample show and watchlist item.
 - Tested the live API using curl to make sure registration, sessions, and watchlist worked.
-- Completed parts 1, 2, and 5 for M6.
+- Completed parts 1, 2, 5 and 8 for M6.
 
 Nathaniel Pauls:
 
