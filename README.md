@@ -2,7 +2,11 @@
 
 WatchList helps people keep track of the TV shows they are watching, their current season and episode, whether they have finished a show, and their ratings. Search uses TVmaze.
 
-<!-- Add the three screenshots captured from the deployed Vercel site here before submitting M6. -->
+![Homepage](Homepage.png)
+
+![Login](Login.png)
+
+![Watchlist](Watchlist.png)
 
 ## Live application
 
@@ -97,16 +101,6 @@ Set production variables in the hosting providers, not in source files. In Verce
 - **Demo password:** WatchListDemo2026!
 
 Do not reuse a personal password. Keep real credentials out of commits, screenshots, and this public README until the group has approved the one-time demo credentials for publication.
-
-## Screenshots
-
-Three screenshots from the deployed site of the homepage, login page, and watchlist page:
-
-![Homepage](Homepage.png)
-
-![Login](Login.png)
-
-![Watchlist](Watchlist.png)
 
 ## Beyond the checklist
 
