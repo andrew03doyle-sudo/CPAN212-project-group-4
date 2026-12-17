@@ -102,9 +102,11 @@ Do not reuse a personal password. Keep real credentials out of commits, screensh
 
 Add three screenshots of the deployed site below, saved under `docs/screenshots/`:
 
-1. Home/search page: `docs/screenshots/home.png`
-2. Populated watchlist: `docs/screenshots/watchlist.png`
-3. Add/edit or show details page: `docs/screenshots/show-details.png`
+![Homepage](Homepage.png)
+
+![Login](Login.png)
+
+![Watchlist](Watchlist.png)
 
 ## Beyond the checklist
 
