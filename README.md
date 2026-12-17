@@ -9,7 +9,7 @@ WatchList helps people keep track of the TV shows they are watching, their curre
 - **Web app:** https://cpan212-group4-watchlist.vercel.app
 - **API:** https://cpan212-project-group-4.onrender.com
 - **Video walkthrough:** https://youtu.be/6YKvVqTiV3s
-Before submission, enable Vercel Authentication with Standard Protection so preview and deployment-specific URLs require sign-in while the production domain stays public. Use the production URL above for the public demo.
+
 
 ## Team
 
